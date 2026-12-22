@@ -1,0 +1,205 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body>
+<title>مسابقه با بابا</title>
+<meta name="claude:search" content="بازی معلومات عمومی فوتبال و مکانیک ماشین برای روز پدر. ده سؤال که سخت‌تر می‌شوند و سه سؤال آخر زمان‌دار است. بر اساس امتیاز کد تخفیف یا هدیه می‌دهد.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap">
+<style>
+/* quiet navy + gold; one card; stages differ by custom medallion icon and a small tint */
+:root{--tint:#3d8bff;--bg:#0a2a66;--card:#ffffff;--fg:#0d2450;--mut:#566a92;--line:#cfdcf5;--gold:#1d5fe0;--ok:#127a55;--bad:#c2323c;color-scheme:light}
+*{box-sizing:border-box}
+body{background:radial-gradient(120% 60% at 50% 0,var(--tint),transparent 70%) var(--bg);background-attachment:fixed;color:var(--fg);font:15px/2 Vazirmatn,Tahoma,sans-serif;direction:rtl;min-height:100vh;transition:background-color .4s;overflow-x:hidden}
+main{max-width:420px;margin:auto;padding-block:28px;padding-inline:18px;text-align:center}
+h1,h2,.big{margin:0;line-height:1.6;font-weight:800;text-wrap:balance}
+h1{font-size:1.55rem}h1:after{content:"";display:block;width:48px;height:2px;margin:10px auto 0;background:var(--gold)}
+h2{font-size:1.15rem;margin-block:6px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 20px;margin-top:20px;box-shadow:0 20px 50px #02103366;animation:in .5s ease-out}
+.medal{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;border:1px solid var(--gold);outline:1px solid #1d5fe044;outline-offset:6px;display:grid;place-items:center;color:var(--gold);animation:in .6s ease-out}
+.ic{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.stage{color:var(--gold);font-weight:700;margin-top:12px}
+.mut{color:var(--mut);font-size:.82rem}
+.dots{display:flex;gap:4px;margin-block:8px 14px}.dots i{flex:1;height:3px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--gold)}
+button,input{font:inherit;width:100%;border-radius:12px;padding:11px 14px;margin-top:10px;border:1px solid var(--line);background:transparent;color:var(--fg)}
+input{text-align:center}input::placeholder{color:var(--mut)}
+button{cursor:pointer;transition:border-color .2s,background .2s,transform .15s}button:not(:disabled):hover{border-color:var(--gold)}button:active{transform:scale(.98)}
+button.go{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+a button{margin-top:8px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.ok{border-color:var(--ok);background:#127a5522;animation:pop .5s}
+button.bad{border-color:var(--bad);background:#c2323c22;animation:shake .45s}
+.note{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:14px;font-weight:700}.note .ic{width:26px;height:26px}
+.note.y{color:var(--ok)}.note.n{color:var(--bad)}
+.ic.draw *{stroke-dasharray:100;animation:draw .7s ease-out both}
+svg.g{width:150px;max-width:100%;display:block;margin:6px auto 0}
+.timer{display:flex;gap:6px;justify-content:center;align-items:center;color:var(--gold);font-weight:700}.timer .ic{width:20px;height:20px}
+.timer:empty{display:none}
+.code{direction:ltr;font:700 1.05rem/1.8 ui-monospace,monospace;letter-spacing:.08em;border:1px dashed var(--gold);border-radius:12px;padding:12px;margin-block:12px;user-select:all;overflow-wrap:anywhere}
+.big{font-size:1.6rem;color:var(--gold)}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.fx span{position:absolute;top:-20px;width:6px;height:12px;border-radius:2px;background:var(--gold);animation:fall ease-in forwards}
+.fx span:nth-child(3n){background:#fff;width:5px;height:5px;border-radius:50%}
+.fx span:nth-child(4n){background:#8fc0ff}
+@keyframes in{from{opacity:.2;transform:translateY(14px)}}
+@keyframes pop{40%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@keyframes draw{from{stroke-dashoffset:100}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fx{display:none}}
+main{position:relative;z-index:1}
+.deco{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.deco .ic{position:absolute;color:var(--gold);opacity:.4;animation:drift 4s ease-in-out infinite}
+.splash{min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.toon{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:900;font-size:clamp(3.6rem,21vw,5.6rem);line-height:1.25;color:#ffd166;transform:rotate(-4deg);text-shadow:0 3px 0 #e08a1e,0 7px 0 #a8551a,0 12px 0 #5b2b12,0 20px 24px #0009;animation:boing .9s cubic-bezier(.3,1.6,.4,1)}
+.toon span{display:block}.toon span+span{color:#fff4dc;font-size:1.15em;animation:wob 2.4s ease-in-out infinite}
+.splash .go{font-family:Vazirmatn,Tahoma,sans-serif;font-size:1.8rem;border-radius:40px;box-shadow:0 6px 0 #8a6a2c;animation:wob 1.8s ease-in-out infinite}
+.splash .go:active{box-shadow:0 2px 0 #8a6a2c;translate:0 4px}
+@keyframes drift{50%{transform:translateY(-14px) rotate(14deg)}}
+@keyframes wob{25%{rotate:-2deg}75%{rotate:2deg}}
+@keyframes boing{from{transform:scale(.3) rotate(8deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* متن روی زمینه آبی سفید است */
+main{color:var(--fg)}h1{color:#fff}h1:after{background:#fff}svg.g{--fg:#fff;--line:#ffffff40;--gold:#fff}
+.fx span{background:#fff}.fx span:nth-child(3n),.fx span:nth-child(4n){background:#8fc0ff}
+.deco .ic{color:#fff;opacity:.28}
+.toon,.splash .go{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:700}
+.toon{color:#fff;font-size:clamp(3.4rem,18vw,5rem);line-height:1.45;text-shadow:0 3px 0 #a9ccff,0 6px 0 #5f9dff,0 10px 0 #1d5fe0,0 18px 26px #02103399}
+.toon span+span{color:#cfe2ff}
+.splash .go{background:#fff;color:#1d5fe0;box-shadow:0 6px 0 #8fc0ff}.splash .go:active{box-shadow:0 2px 0 #8fc0ff}
+.toon{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:900;font-size:clamp(3rem,15vw,4.2rem);line-height:1.5;text-shadow:0 6px 0 #1d5fe0,0 16px 30px #02103399;transform:none}
+.splash .go{font-weight:800;font-size:1.4rem}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-block:6px}.bar i{display:block;height:100%;background:var(--gold)}.bar.low i{background:var(--bad)}
+button.help{border:1px dashed var(--gold);color:var(--gold);font-weight:700}button.help:disabled{opacity:.4}
+button.snd{position:fixed;z-index:8;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(10px,env(safe-area-inset-left,0px));width:auto;margin:0;padding:2px 12px;font-size:.8rem;color:#fff;border-color:#ffffff66}
+</style>
+<style>
+/* چاشنی رنگ */
+.deco .ic{opacity:.55}.deco .ic:nth-child(3n+1){color:#ffd23f}.deco .ic:nth-child(3n+2){color:#ff7a8a}.deco .ic:nth-child(3n){color:#4fe0c1}
+.fx span{background:#ffd23f}.fx span:nth-child(3n){background:#ff7a8a}.fx span:nth-child(4n){background:#4fe0c1}
+.toon{text-shadow:0 6px 0 #ff7a8a,0 16px 30px #02103399}.toon span+span{color:#ffd23f}
+.splash .go{background:#ffd23f;color:#0d2450;box-shadow:0 6px 0 #e59a00}
+h1:after{background:#ffd23f;width:64px;height:4px;border-radius:4px}
+.medal{background:#fff4c7;border-color:#ffb703;outline-color:#ff7a8a}
+.dots i.on:nth-child(3n+1){background:#1d5fe0}.dots i.on:nth-child(3n+2){background:#ff7a8a}.dots i.on:nth-child(3n){background:#ffb703}
+.bar i{background:linear-gradient(90deg,#4fe0c1,#1d5fe0)}.bar.low i{background:var(--bad)}
+</style>
+<main><h1>مسابقه با بابا</h1><div id="app"></div></main>
+<script>
+// [متن، گزینه‌ها (اولی درست است)، امتیاز، ثانیه]
+const Q=[
+["هر تیم فوتبال با چند بازیکن بازی را شروع می‌کند؟",["۱۱","۹","۱۰","۱۲"],2,25],
+["برق لازم برای استارت خودرو از کجا تأمین می‌شود؟",["باتری","رادیاتور","اگزوز","کلاچ"],3,25],
+["مدت قانونی بازی فوتبال (بدون وقت اضافه) چقدر است؟",["۹۰ دقیقه","۸۰ دقیقه","۱۰۰ دقیقه","۱۲۰ دقیقه"],5,25],
+["کار اصلی رادیاتور چیست؟",["خنک نگه داشتن موتور","روغن‌کاری موتور","شارژ باتری","تصفیه هوا"],8,25],
+["قهرمان جام جهانی ۲۰۲۲ کدام تیم بود؟",["آرژانتین","فرانسه","برزیل","کرواسی"],10,25],
+["وظیفه دینام (آلترناتور) چیست؟",["شارژ باتری هنگام روشن بودن موتور","پمپ کردن بنزین","خنک کردن روغن","تعویض دنده"],10,25],
+["میزبان اولین جام جهانی فوتبال (۱۹۳۰) کدام کشور بود؟",["اروگوئه","ایتالیا","برزیل","انگلستان"],12,25],
+["قهرمان اولین دوره جام ملت‌های آسیا (۱۹۵۶) کدام تیم بود؟",["کره جنوبی","ایران","ژاپن","هند"],15,20],
+["آقای گل جام جهانی ۱۹۵۸ با ۱۳ گل چه کسی بود؟",["ژوست فونتن","پله","گرد مولر","اوزه‌بیو"],15,15],
+["نسبت ایده‌آل (استوکیومتری) هوا به بنزین در احتراق تقریباً چقدر است؟",["۱۴٫۷ به ۱","۱۲٫۵ به ۱","۱۰ به ۱","۱۷٫۲ به ۱"],20,15]];
+const KEY="fathersday-v8",app=document.getElementById("app");
+const fa=n=>n.toLocaleString("fa-IR",{useGrouping:false});
+let S={name:"",i:-1,score:0,t:0,code:"",date:""},tick;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function prize(s){
+ if(s<=0)return null;
+ if(s<=50){const d=Math.max(2,Math.ceil(s/5));return{t:d.toLocaleString("fa-IR")+"٪ تخفیف",c:"D"+d}}
+ if(s<=60)return{t:"۵۰٪ تخفیف",c:"D50"};
+ if(s<=70)return{t:"۱ میلیون تومان تخفیف",c:"T1M"};
+ if(s<=80)return{t:"۲ میلیون تومان تخفیف",c:"T2M"};
+ return{t:"مشاوره رایگان",c:"VIP"};
+}
+const gauge=s=>`<svg class="g" viewBox="0 0 200 112" role="img" aria-label="امتیاز ${s}"><path d="M15 100A85 85 0 0 1 185 100" fill="none" stroke="var(--line)" stroke-width="16"/><path d="M15 100A85 85 0 0 1 185 100" fill="none" stroke="var(--gold)" stroke-width="16" pathLength="100" stroke-dasharray="${s} 100"/><text x="100" y="98" text-anchor="middle" font-size="34" font-family="Vazirmatn,Tahoma" fill="var(--fg)">${fa(s)}</text></svg>`;
+// آیکون‌های اختصاصی
+const I={
+ball:'<circle cx="24" cy="24" r="18"/><path d="M24 16l8 6-3 9H19l-3-9zM24 16V6M32 22l9-3M29 31l6 8M19 31l-6 8M16 22l-9-3"/>',
+wrench:'<path d="M31 7a10 10 0 0 0-9 14L8 35a3.5 3.5 0 0 0 5 5l14-14a10 10 0 0 0 14-12l-7 7-6-2-1-6z"/>',
+goal:'<path d="M5 38V12h38v26M5 20h38M5 29h38M14 12v26M24 12v18M34 12v26"/><circle cx="24" cy="37" r="4"/>',
+car:'<path d="M8 33V25l5-11h22l5 11v8zM8 25h32M13 33v5M35 33v5"/><circle cx="15" cy="29" r="1.5"/><circle cx="33" cy="29" r="1.5"/>',
+cup:'<path d="M15 8h18v11a9 9 0 0 1-18 0zM15 12H8c0 7 3 9 8 9M33 12h7c0 7-3 9-8 9M24 28v7M16 40h16M19 35h10v5H19z"/>',
+battery:'<path d="M7 16h34v23H7zM12 16v-5h7v5M29 16v-5h7v5M12 27h8M28 27h8M32 23v8"/>',
+globe:'<circle cx="24" cy="24" r="18"/><ellipse cx="24" cy="24" rx="8" ry="18"/><path d="M6 24h36M9 14h30M9 34h30"/>',
+piston:'<path d="M14 7h20v15H14zM14 12h20M14 16h20M24 22v11"/><circle cx="24" cy="38" r="5"/>',
+target:'<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2"/>',
+crown:'<path d="M8 34L6 14l11 9 7-13 7 13 11-9-2 20zM9 40h30"/>',
+gift:'<path d="M8 20h32v20H8zM6 13h36v7H6zM24 13v27M24 13c-4-9-14-6-9 0M24 13c4-9 14-6 9 0"/>',
+clock:'<circle cx="24" cy="26" r="16"/><path d="M24 17v9l6 4M19 5h10"/>',
+yes:'<circle cx="24" cy="24" r="18"/><path d="M15 25l6 6 12-13"/>',
+no:'<circle cx="24" cy="24" r="18"/><path d="M17 17l14 14M31 17L17 31"/>'};
+const ic=(n,c="")=>`<svg class="ic ${c}" viewBox="0 0 48 48" aria-hidden="true">${I[n].replace(/<(path|circle|ellipse) /g,'<$1 pathLength="100" ')}</svg>`;
+const medal=n=>`<div class="medal">${ic(n,"draw")}</div>`;
+// رنگ و نشان هر مرحله
+const L=[["ball","زمین چمن",["ball","goal","cup"]],["wrench","تعمیرگاه",["wrench","battery","car"]],["goal","دروازه",["goal","ball","target"]],["car","جاده",["car","piston","wrench"]],["cup","جام طلایی",["cup","ball","crown"]],["battery","اتاق برق",["battery","car","wrench"]],["globe","تور جهانی",["globe","cup","ball"]],["piston","قلب موتور",["piston","wrench","battery"]],["target","ضربه پنالتی",["target","ball","goal"]],["crown","فینال قهرمانی",["crown","cup","gift"]]];
+function rain(n){const d=document.createElement("div");d.className="fx";for(let k=0;k<n;k++){const e=document.createElement("span");e.style.cssText=`left:${Math.random()*98}%;animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.5}s`;d.appendChild(e)}document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
+function serial(c){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(8)),x=[...r].map(v=>A[v%A.length]).join("");return `BABA-${c}-${x.slice(0,4)}-${x.slice(4)}`}
+let ac,mute=false;
+function tone(list,type="sine"){if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();list.forEach(([f,at,len])=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(.12,t);v.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+len)})}catch(e){}}
+const SND={right:()=>tone([[660,0,.15],[880,.1,.15],[1320,.2,.3]]),wrong:()=>tone([[220,0,.2],[160,.16,.35]],"sawtooth"),tick:()=>tone([[1000,0,.05]],"square"),win:()=>tone([[523,0,.2],[659,.15,.2],[784,.3,.2],[1047,.45,.6]],"triangle")};
+const mb=document.createElement("button");mb.className="snd";mb.textContent="صدا: روشن";mb.onclick=()=>{mute=!mute;mb.textContent="صدا: "+(mute?"خاموش":"روشن")};document.body.append(mb);
+function home(){
+ app.innerHTML=`<div class="card"><h2>بابا، آماده‌ای؟</h2>${medal("cup")}<p>خب بابا جون، وقتشه رو کنی چند مرده حلاجی!<br>۱۰ تا سؤال فوتبالی و ماشینی داریم و هرچی بری جلو سخت‌تر می‌شه. حواست به ساعت باشه، یه بارم بیشتر نمی‌تونی بازی کنی.<br>یه «کمک بچه‌ها» هم داری که دو تا جواب غلط رو حذف می‌کنه. آخرشم یه سورپرایز منتظرته!</p>
+ <input id="nm" maxlength="30" placeholder="نام و نام خانوادگی" aria-label="نام و نام خانوادگی"><button class="go" id="st">شروع مسابقه</button></div>`;
+ const nm=document.getElementById("nm");
+ document.getElementById("st").onclick=()=>{if(!nm.value.trim()){nm.focus();return}S.name=nm.value.trim();S.i=0;S.t=0;save();ask()};
+}
+function ask(){
+ clearInterval(tick);
+ if(S.i>=Q.length)return end();
+ const [q,o,p,sec]=Q[S.i];
+ if(!S.t){S.t=Date.now();save()}
+ float(L[S.i][2]);
+ const opts=o.map((x,k)=>[x,k]).sort(()=>Math.random()-.5);
+ app.innerHTML=`<div class="card">${medal(L[S.i][0])}<div class="stage">مرحله ${fa(S.i+1)} · ${L[S.i][1]}</div><div class="dots">${Q.map((_,k)=>`<i class="${k<=S.i?"on":""}"></i>`).join("")}</div><div class="mut">${fa(p)} امتیاز</div><div class="timer" id="tm"></div><div class="bar" id="bar"><i></i></div><h2 id="q"></h2>${opts.map(x=>`<button class="op" data-k="${x[1]}">${x[0]}</button>`).join("")}<button class="help" id="hp">کمک بچه‌ها (حذف دو گزینه)</button><div id="nx"></div></div>`;
+ document.getElementById("q").textContent=q;
+ let locked=false;
+ const btns=[...app.querySelectorAll(".op")];
+ const answer=b=>{
+  if(locked)return;locked=true;clearInterval(tick);
+  const right=b&&b.dataset.k==="0";
+  if(right)S.score+=p;
+  if(b)b.classList.add(right?"ok":"bad");
+  btns.forEach(x=>x.disabled=true);hp.disabled=true;
+  right?SND.right():SND.wrong();
+  if(right)rain(36);
+  S.i++;S.t=0;save();
+  document.getElementById("nx").innerHTML=`<div class="note ${right?"y":"n"}">${ic(right?"yes":b?"no":"clock","draw")}<span>${right?"ایول بابا، درست گفتی!":b?"ای بابا، این یکی نشد":"وقتت تموم شد!"}</span></div><button class="go" id="n">${S.i<Q.length?(right?"ورود به مرحله بعد":"مرحله بعد"):"باز کردن جایزه"}</button>`;
+  document.getElementById("n").onclick=ask;
+ };
+ btns.forEach(b=>b.onclick=()=>answer(b));
+ const hp=document.getElementById("hp");hp.disabled=!!S.help;
+ hp.onclick=()=>{if(locked||S.help)return;S.help=true;save();hp.disabled=true;btns.filter(x=>x.dataset.k!=="0").sort(()=>Math.random()-.5).slice(0,2).forEach(x=>{x.disabled=true;x.style.opacity=.3})};
+ if(sec){
+  let last;const run=()=>{const ms=sec*1000-(Date.now()-S.t),left=Math.ceil(ms/1000);if(left<=0)return answer(null);const bar=document.getElementById("bar");bar.firstChild.style.width=ms/sec/10+"%";bar.classList.toggle("low",left<=5);if(left<=5&&left!==last)SND.tick();last=left;document.getElementById("tm").innerHTML=ic("clock")+fa(left)+" ثانیه"};
+  tick=setInterval(run,250);run();
+ }
+}
+function end(){
+ const pr=prize(S.score);
+ if(pr&&!S.code){S.code=serial(pr.c);S.date=new Date().toLocaleString("fa-IR");save()}
+ float(["cup","gift","crown"]);if(pr){SND.win();rain(90);setTimeout(()=>rain(50),1600)}
+ app.innerHTML=`${gauge(S.score)}<div class="card">${pr?`${medal("gift")}<div id="who"></div><div class="big">${pr.t}</div><div class="code">${S.code}</div><div class="mut">${S.date}</div>
+ <p><b>از کد تخفیفتان اسکرین‌شات بگیرید و در تلگرام و اینستاگرام برایمان بفرستید:</b></p><div class="code">golnazebrahimii</div>
+ <a href="https://t.me/golnazebrahimii" target="_blank" rel="noopener"><button class="go">تلگرام</button></a><a href="https://instagram.com/golnazebrahimii" target="_blank" rel="noopener"><button class="go">اینستاگرام</button></a>`:`<h2>این بار امتیازی نگرفتی</h2><p>روزت مبارک، بابا!</p>`}<p class="mut">روز پدر مبارک</p></div>`;
+ if(pr)document.getElementById("who").textContent=S.name;
+}
+// چند آیکون بازیگوش دور صفحه
+const deco=document.createElement("div");deco.className="deco";
+const SPOTS=[[4,7],[84,5],[2,30],[86,27],[3,55],[85,52],[6,80],[82,83],[44,92]];
+function float(names){deco.innerHTML=SPOTS.map(([x,y],k)=>ic(names[k%names.length]).replace('class="ic"',`class="ic" style="left:${x}%;top:${y}%;animation-delay:-${k*.6}s"`).replace('class="ic "',`class="ic" style="left:${x}%;top:${y}%;animation-delay:-${k*.6}s"`)).join("")}
+float(["ball","wrench","car","crown","gift","piston"]);
+document.body.prepend(deco);
+const h1=document.querySelector("h1");
+function splash(){
+ h1.hidden=true;
+ app.innerHTML=`<div class="splash"><div class="toon" role="heading" aria-level="1"><span>مسابقه</span><span>با بابا</span></div><button class="go" id="play">بزن بریم!</button></div>`;
+ document.getElementById("play").onclick=()=>{h1.hidden=false;rain(30);home()};
+}
+S.i<0?splash():ask();
+</script>
+<script>
+// موسیقی پس‌زمینه: ملودی ساده و اختصاصی؛ با همان دکمه صدا خاموش می‌شود
+(()=>{const N=[523,659,784,659,587,698,880,698,523,659,784,1047,988,784,659,587],B=[131,147,131,196];let i=0,next=0;
+addEventListener("pointerdown",()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();if(next)return;next=ac.currentTime+.1;
+setInterval(()=>{if(next<ac.currentTime)next=ac.currentTime+.05;while(next<ac.currentTime+1.2){const play=(f,v,len)=>{if(mute||document.hidden)return;const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(v,next);g.gain.exponentialRampToValueAtTime(.001,next+len);o.connect(g).connect(ac.destination);o.start(next);o.stop(next+len)};play(N[i%16],.035,.28);if(i%4===0)play(B[i/4%4],.05,1);i++;next+=.3}},300)}catch(e){}})})();
+</script>
+
+
+</body></html>
